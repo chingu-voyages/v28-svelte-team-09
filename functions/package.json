@@ -1,6 +1,0 @@
-{
-  "type": "commonjs",
-  "devDependencies": {
-    "faunadb": "^4.1.1"
-  }
-}

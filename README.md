@@ -1,85 +1,58 @@
-# [🚀 DShift](https://dshift.netlify.app/)
+# DShift — Workforce Shift Scheduling & Labor Ops Board
 
-Voyage-28 | [chingu.io](https://chingu.io/) | [Twitter](https://twitter.com/ChinguCollabs)
+**Live App:** [https://dshift.vercel.app](https://dshift.vercel.app)  
+**Public Read-Only Staff Roster:** [https://dshift.vercel.app/published/polar-express-cafe](https://dshift.vercel.app/published/polar-express-cafe)
 
-### Better direct your company's shifts with peace of mind.
+> *Better direct your company's shifts with peace of mind.*
 
-<a href="https://dshift.netlify.app/" target="_blank">
-  <p align="center">
-    <img alt="logo" src="static/images/README/logo.png">
-  </p>
-</a>
+Originally built during Chingu Voyage 28 (`v28-svelte-team-09`), **DShift** has been modernized from the ground up onto a forever-alive serverless stack (**Next.js 16**, **React 19**, **Tailwind CSS v4**, **Drizzle ORM**, and **Neon Serverless Postgres** deployed on **Vercel**).
 
-We made a blazing fast shift management web app sporting a surprisingly simple interface. Built using Svelte Kit & Tailwind!
+## Key Features
 
-**[See it live!](https://dshift.netlify.app/)**
+- **Zero-Login Live Ops Workspace:** Opens directly into the live **Polar Express Café** weekly shift schedule (dynamically anchored to the current calendar week) alongside full workspace sign-up and sign-in (`jose` signed `HttpOnly` sessions + `bcryptjs` password hashing) to create isolated company schedules.
+- **Interactive Weekly Staff × Day Matrix (`/schedule`):**
+  - **Drag-and-Drop Reassignment & Rescheduling:** Drag any shift tile across days or staff rows—including dragging **Vacant / Open Shifts** onto team members to assign them—or move shifts back to the Open Shifts row.
+  - **Full Click & Modal Parity:** Click any cell `+` to add a shift, click any tile to edit/duplicate/delete, or use quick-assign dropdowns directly on open shifts.
+  - **Real-Time Labor Cost & Compliance KPI Bar:** Live `Scheduled Hours`, `Est. Labor Cost` vs. weekly labor budget progress bar, `Open Shifts`, and `Unpublished Drafts` (`tabular-nums`).
+  - **Overtime & Conflict Detection:** Automatic `>40h` weekly **OT alert badges** per employee plus instant same-day **shift overlap conflict warnings**.
+  - **Area Filtering:** Filter the matrix by color-coded work stations (*Espresso Bar*, *Kitchen Line*, *Floor Service*, *Delivery Dispatch*, or custom areas).
+- **Draft → Publish Lifecycle & Shareable Public Roster (`/published/[companySlug]`):**
+  - Unpublished draft shifts render with dashed amber borders and stay hidden from staff until published.
+  - Publishing locks in the week's drafts and exposes a zero-auth, print-ready read-only roster with an **Employee Self-Filter** ("All Staff" or individual staff view).
+- **People Directory (`/people`):** Full employee CRUD with hourly pay rates, weekly scheduled hours/estimated pay rollups, contact details, emergency contacts, live search, and sorting.
+- **Work Areas & Color Coding (`/areas`):** Create, edit, recolor, and delete work stations with curated industrial daylight swatches, custom hex picker, and live shift tile previews.
 
-## [Project Process](https://www.notion.so/Project-Process-DShift-Manager-MVP-34842eae7df6433c9fabc009394810db)
+## Tech Stack
 
-This page summarizes our entire project process, including design, deploy, and feature development considerations.
+- **Framework:** Next.js 16.5 (App Router) + React 19.3 + TypeScript 7.0
+- **Styling:** Tailwind CSS 4.3 (`Outfit`, `Inter` tabular-nums, `JetBrains Mono`)
+- **Database:** Neon Serverless Postgres + Drizzle ORM (`drizzle-orm/neon-http`)
+- **Validation & Auth:** Zod v4, `jose` (HS256 signed cookies), `bcryptjs`
+- **Hosting & CI/CD:** Vercel + GitHub Actions
 
-### [Design](https://www.notion.so/Project-Process-DShift-Manager-MVP-34842eae7df6433c9fabc009394810db#a010dbb82841401cad0a26557bf6902d)
+## Local Development
 
-### [Deploy Instructions](https://www.notion.so/Project-Process-DShift-Manager-MVP-34842eae7df6433c9fabc009394810db#7450c38b0c8941978cf3a6a139aff610)
+```bash
+# 1. Install dependencies
+pnpm install
 
-<a href="https://app.netlify.com/start/deploy?repository=https://github.com/chingu-voyages/v28-svelte-team-09">
-  <img src="https://www.netlify.com/img/deploy/button.svg">
-</a>
+# 2. Configure environment variables (.env.local)
+#    DATABASE_URL=...
+#    DATABASE_URL_UNPOOLED=...
+#    AUTH_SECRET=...
 
-### [Features](https://www.notion.so/DShift-Features-101a9d8d6580408eac8ce6322122d907)
+# 3. Push schema & run idempotent seed
+pnpm db:push
+pnpm db:seed
 
-Sign in and manage your employees to try it out! It's far more impressive in person.
+# 4. Run dev server
+pnpm dev
+```
 
-![schedule preview](static/images/README/schedule.png)
+## Scripts
 
-Schedule page: Manage your company's shifts
-
-- Left/right date navigation
-- Calendar date picker
-- Publish modal
-- Fully responsive shift grid (adjusts # of days)
-  - Vacant shifts
-  - Employees & hourly wages (if specified)
-  - Shift adding/editing view (published, unpublished, and add buttons)
-    - Shift modal (update & add shifts/areas)
-    - Area modal (batch edit/add)
-- Add employee modal (batch)
-- (experimental) `/labs/schedule` - drag and drop shift updating
-
-![people preview](static/images/README/people.png)
-
-People page: Manage your employees
-
-- Employee filtering
-- Add employee modal (full detail modification)
-- List of all employees
-  - Edit employee modal
-  - Employee deletion
-
-![published preview](static/images/README/published.png)
-
-Published page: Employee's public page to view your company's published shifts
-
-The display is similar to the schedule page but takes away all editing capabilities and only allows viewing published shifts for employees.
-
-## **Tech**
-
-**Frontend**
-
-[Svelte](https://svelte.dev/)
-
-[Svelte Kit](https://kit.svelte.dev/docs)
-
-[urql](https://formidable.com/open-source/urql/)
-
-**Styles** [TailwindCSS](https://tailwindcss.com/)
-
-**Database** [Fauna](https://fauna.com/) ([GraphQL](https://graphql.org/) frontend & FQL + serverless functions)
-
-**Platform** [Netlify](https://www.netlify.com/)
-
-**Architecture** [Jamstack](https://jamstack.org/) ([Serverless](https://serverless.css-tricks.com/), so hot right now 🌶. Serverless)
-
-**Dates** [Day.js](https://day.js.org/)
-
-**Project Management** [Notion](https://www.notion.so/)
+- `pnpm dev` — Start local development server
+- `pnpm typecheck` — Run TypeScript type checking (`tsc --noEmit`)
+- `pnpm build` — Build production Next.js bundle (works without `DATABASE_URL` via lazy DB init)
+- `pnpm db:push` — Push Drizzle schema to Neon Postgres
+- `pnpm db:seed` — Idempotently seed the Polar Express Café demo workspace

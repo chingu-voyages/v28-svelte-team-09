@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f4f5f7;
+  --color-grid: #ffffff;
+  --color-header: #0f172a;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-teal-ops: #0d9488;
+  --color-teal-ops-hover: #0f766e;
+  --color-amber-draft: #f59e0b;
+  --color-danger-ops: #dc2626;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f4f5f7;
+    color: #0f172a;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Crisp custom scrollbars for ops grid */
+.ops-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.ops-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.ops-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.ops-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

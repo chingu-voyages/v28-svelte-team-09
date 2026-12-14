@@ -126,11 +126,13 @@ export function PublishedRosterView({ initialData }: PublishedRosterViewProps) {
           borderLeftColor: color,
         }}
       >
-        <div className="flex items-center justify-between gap-1 font-mono text-[11.5px] tabular-nums">
-          <span className="font-semibold text-slate-900">
+        <div className="flex items-center justify-between gap-1 font-mono text-[11px] tabular-nums">
+          <span className="whitespace-nowrap font-semibold text-slate-900">
             {shift.startTime}–{shift.endTime}
           </span>
-          <span className="text-[10.5px] text-slate-500">{formatHours(hours)}</span>
+          <span className="shrink-0 whitespace-nowrap text-[10.5px] text-slate-500">
+            {formatHours(hours)}
+          </span>
         </div>
         <div className="mt-1">
           <span
@@ -165,7 +167,7 @@ export function PublishedRosterView({ initialData }: PublishedRosterViewProps) {
             <DShiftLogo tone="light" />
             <span className="hidden h-5 w-px bg-slate-700 sm:inline-block" />
             <div className="flex min-w-0 items-center gap-2">
-              <span className="truncate font-display text-sm font-bold text-white sm:text-base">
+              <span className="hidden truncate font-display text-sm font-bold text-white sm:inline sm:text-base">
                 {data.company.companyName}
               </span>
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-500/20 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-teal-300 ring-1 ring-teal-500/40">
@@ -357,7 +359,13 @@ export function PublishedRosterView({ initialData }: PublishedRosterViewProps) {
         {/* Desktop Read-Only Schedule Matrix */}
         <section className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs md:block">
           <div className="ops-scroll overflow-x-auto">
-            <table className="w-full min-w-[960px] border-collapse">
+            <table className="w-full min-w-[1200px] table-fixed border-collapse">
+              <colgroup>
+                <col className="w-[220px]" />
+                {weekDays.map((day) => (
+                  <col key={`pub-col-${day.iso}`} />
+                ))}
+              </colgroup>
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">
                   <th className="sticky left-0 z-10 w-[220px] border-r border-slate-200 bg-slate-50 px-4 py-3 text-left font-display text-xs font-bold uppercase tracking-wider text-slate-600">
@@ -367,7 +375,7 @@ export function PublishedRosterView({ initialData }: PublishedRosterViewProps) {
                     <th
                       key={day.iso}
                       className={cn(
-                        "min-w-[140px] border-r border-slate-200 px-3 py-2.5 text-left last:border-r-0",
+                        "border-r border-slate-200 px-3 py-2.5 text-left last:border-r-0",
                         day.isToday
                           ? "border-t-2 border-t-[#0D9488] bg-teal-50/50"
                           : "bg-slate-50"

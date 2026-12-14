@@ -402,17 +402,17 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
         <button
           type="button"
           onClick={() => setShiftModalSeed({ mode: "edit", shift })}
-          className="block w-full px-2.5 py-2 text-left focus:outline-none focus:ring-2 focus:ring-teal-500/40 rounded-lg"
+          className="block w-full rounded-lg px-2 py-2 text-left focus:outline-none focus:ring-2 focus:ring-teal-500/40"
         >
-          <div className="flex items-start justify-between gap-1">
-            <span className="font-mono text-[11.5px] font-semibold tracking-tight text-slate-900 tabular-nums">
+          <div className="flex items-center justify-between gap-1">
+            <span className="whitespace-nowrap font-mono text-[11px] font-semibold tracking-tight text-slate-900 tabular-nums">
               {shift.startTime}–{shift.endTime}
             </span>
-            <div className="flex items-center gap-1">
-              <span className="font-mono text-[10.5px] font-medium text-slate-500 tabular-nums">
+            <div className="flex shrink-0 items-center gap-0.5">
+              <span className="whitespace-nowrap font-mono text-[10.5px] font-medium text-slate-500 tabular-nums">
                 {formatHours(hours)}
               </span>
-              <GripVertical className="h-3 w-3 text-slate-300 transition group-hover:text-slate-500" />
+              <GripVertical className="h-3 w-3 shrink-0 text-slate-300 transition group-hover:text-slate-500" />
             </div>
           </div>
 
@@ -467,7 +467,7 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
                   void moveShift(shift.id, empId, shift.shiftDate);
                 }
               }}
-              className="w-full cursor-pointer rounded border border-amber-300 bg-white px-1.5 py-1 text-[11px] font-semibold text-amber-950 focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
+              className="w-full min-w-0 truncate cursor-pointer rounded border border-amber-300 bg-white px-1.5 py-1 text-[11px] font-semibold text-amber-950 focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
             >
               <option value="" disabled>
                 + Assign to staff...
@@ -616,7 +616,7 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
               </span>
               <Clock className="h-4 w-4 text-teal-600" />
             </div>
-            <div className="mt-1.5 flex items-baseline gap-2">
+            <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <span
                 data-testid="kpi-scheduled-hours"
                 className="font-mono text-2xl font-bold tracking-tight text-slate-900 tabular-nums"
@@ -624,7 +624,7 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
                 {formatHours(kpis.assignedHours)}
               </span>
               {kpis.openHours > 0 && (
-                <span className="font-mono text-xs font-medium text-amber-700 tabular-nums">
+                <span className="whitespace-nowrap font-mono text-xs font-medium text-amber-700 tabular-nums">
                   +{formatHours(kpis.openHours)} open
                 </span>
               )}
@@ -653,14 +653,14 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
               </span>
               <DollarSign className="h-4 w-4 text-teal-600" />
             </div>
-            <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span
                 data-testid="kpi-labor-cost"
                 className="font-mono text-2xl font-bold tracking-tight text-slate-900 tabular-nums"
               >
                 {formatCurrency(kpis.laborCostCents)}
               </span>
-              <span className="font-mono text-[11px] font-medium text-slate-500 tabular-nums">
+              <span className="whitespace-nowrap font-mono text-[11px] font-medium text-slate-500 tabular-nums">
                 / {formatCurrency(data.company.weeklyBudgetCents)}
               </span>
             </div>
@@ -770,8 +770,8 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
         {/* Unpublished Drafts Banner */}
         {kpis.draftShiftsCount > 0 && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-950 shadow-2xs">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-2 w-2 rounded-full bg-amber-500" />
+            <div className="flex items-start gap-2 sm:items-center">
+              <span className="mt-1 inline-flex h-2 w-2 shrink-0 rounded-full bg-amber-500 sm:mt-0" />
               <span>
                 <strong className="font-mono">{kpis.draftShiftsCount}</strong> unpublished draft{" "}
                 {kpis.draftShiftsCount === 1 ? "shift" : "shifts"} in this week. Drafts show
@@ -873,10 +873,16 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
           className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs md:block"
         >
           <div className="ops-scroll overflow-x-auto">
-            <table className="w-full min-w-[980px] border-collapse">
+            <table className="w-full min-w-[1280px] table-fixed border-collapse">
+              <colgroup>
+                <col className="w-[224px]" />
+                {weekDays.map((day) => (
+                  <col key={`col-${day.iso}`} />
+                ))}
+              </colgroup>
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="sticky left-0 z-20 w-[232px] min-w-[232px] border-r border-slate-200 bg-slate-50 px-4 py-3 text-left">
+                  <th className="sticky left-0 z-20 w-[224px] border-r border-slate-200 bg-slate-50 px-4 py-3 text-left">
                     <div className="flex items-center justify-between">
                       <span className="font-display text-xs font-bold uppercase tracking-wider text-slate-600">
                         Team & Weekly Load
@@ -896,7 +902,7 @@ export function ScheduleBoard({ initialData }: ScheduleBoardProps) {
                     <th
                       key={day.iso}
                       className={cn(
-                        "min-w-[146px] border-r border-slate-200 px-3 py-2.5 text-left last:border-r-0",
+                        "border-r border-slate-200 px-3 py-2.5 text-left last:border-r-0",
                         day.isToday
                           ? "border-t-2 border-t-[#0D9488] bg-teal-50/50"
                           : "bg-slate-50"
